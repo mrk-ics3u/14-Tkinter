@@ -1,0 +1,14 @@
+{
+  "title": "Lab 14 - Exploring Tkinter",
+  "cases": [
+    {
+      "type": "header",
+      "name": "Header is filled in"
+    },
+    {
+      "type": "comments",
+      "name": "Code is commented",
+      "min": 5
+    }
+  ]
+}
