@@ -13,17 +13,35 @@
 # 'as tk' lets us type 'tk' instead of 'tkinter' every time
 import tkinter as tk
 
+# a typical function we would create in another program
+def calculate_fahrenheit(celsius_val):
 
-def calculate_fahrenheit():
-    # gets data from celsius_entry box, performs conversion
-    celsius_val = float(celsius_entry.get())
-
-    # this calculation could be in a separate function (with parameters and a return)
-    # to show understanding of other concepts
+    # checking celsius_val for type and value
+    if not isinstance(celsius_val, float):
+        raise TypeError("Temperature must be a float")
+    if celsius_val < -1000:
+        raise ValueError("Can't go below -1000")
+    
+    # calculate and return the fahrenheit value
     fahrenheit_val = (celsius_val * 9/5) + 32
+    return fahrenheit_val
 
+# this function runs when the button is pressed
+def calculate_fahrenheit_button():
+       
+    try:
+        # gets data from celsius_entry box (this could crash!)
+        celsius_val = float(celsius_entry.get())
+        # call a regular function to receive the message
+        message = calculate_fahrenheit(celsius_val)
+    except Exception as e:
+        message = f"Error has occured: {e}"
+    
     # changes result_label
-    result_label.config(text=f"{fahrenheit_val:.1f} degrees Fahrenheit")
+    result_label.config(text=f"{message} degrees Fahrenheit")
+
+    
+   
 
 
 # creates the main window (called root in this case)
@@ -37,7 +55,7 @@ instruction_label = tk.Label(root, text="Enter temperature in Celsius:")
 celsius_entry = tk.Entry(root)
 
 # create a button. 'command' calls the function calculate_fahrenheit
-convert_button = tk.Button(root, text="Convert", command=calculate_fahrenheit)
+convert_button = tk.Button(root, text="Convert", command=calculate_fahrenheit_button)
 
 # create a label for the result
 result_label = tk.Label(root, text="Result will show here")
