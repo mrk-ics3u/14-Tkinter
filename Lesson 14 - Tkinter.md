@@ -16,7 +16,7 @@ tools.
 ## Modules
 
 Last lesson you explored modules on your own using documentation and
-tutorials. Tkinter is another module that comes with Python. This lesson will explain some basics - if you want to use this on your upcoming assignment, it will be up to you to explore it further and use something new.
+tutorials. Tkinter is another module that comes with Python. This lesson will explain some basics - if you want to use this on your upcoming assignment, it will be up to you to explore it further and use something new within it.
 
 ## Tkinter
 
@@ -101,13 +101,11 @@ that runs when an event happens.
 
 ## What this means for you
 
-Your next assignment must show that you can `raise` exceptions. If you choose
+Your next assignment must show that you can `raise` exceptions in functions and use `try` and `except` to catch errors. If you choose
 Tkinter:
 
-- write a function (triggered by a button or other event) that collects the
-  inputs, as in the example
-- have that function call another function of the kind we are used to:
-  parameters in, a return value out, raising errors when the parameters are bad
+- write a function (triggered by a button or other event) that only **collects the inputs**
+- have that function call another function (with `try` and `except`) of the kind we are used to:parameters in, a return value out, raising errors when the parameters are bad
 
 For example:
 
